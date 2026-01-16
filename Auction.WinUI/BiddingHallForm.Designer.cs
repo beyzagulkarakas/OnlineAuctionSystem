@@ -66,9 +66,10 @@
             // 
             lblWelcomeUser.AutoSize = true;
             lblWelcomeUser.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
-            lblWelcomeUser.Location = new Point(85, 34);
+            lblWelcomeUser.Location = new Point(138, 54);
+            lblWelcomeUser.Margin = new Padding(5, 0, 5, 0);
             lblWelcomeUser.Name = "lblWelcomeUser";
-            lblWelcomeUser.Size = new Size(175, 35);
+            lblWelcomeUser.Size = new Size(280, 54);
             lblWelcomeUser.TabIndex = 1;
             lblWelcomeUser.Text = "Hoş geldin, ...";
             // 
@@ -76,9 +77,10 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 12F);
-            label1.Location = new Point(27, 89);
+            label1.Location = new Point(44, 142);
+            label1.Margin = new Padding(5, 0, 5, 0);
             label1.Name = "label1";
-            label1.Size = new Size(119, 28);
+            label1.Size = new Size(196, 45);
             label1.TabIndex = 2;
             label1.Text = "Seçili Ürün : ";
             // 
@@ -86,35 +88,39 @@
             // 
             lblSelectedProduct.AutoSize = true;
             lblSelectedProduct.Font = new Font("Segoe UI", 12F);
-            lblSelectedProduct.Location = new Point(140, 89);
+            lblSelectedProduct.Location = new Point(228, 142);
+            lblSelectedProduct.Margin = new Padding(5, 0, 5, 0);
             lblSelectedProduct.Name = "lblSelectedProduct";
-            lblSelectedProduct.Size = new Size(0, 28);
+            lblSelectedProduct.Size = new Size(0, 45);
             lblSelectedProduct.TabIndex = 3;
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 12F);
-            label2.Location = new Point(495, 89);
+            label2.Location = new Point(804, 142);
+            label2.Margin = new Padding(5, 0, 5, 0);
             label2.Name = "label2";
-            label2.Size = new Size(100, 28);
+            label2.Size = new Size(166, 45);
             label2.TabIndex = 4;
             label2.Text = "Teklifiniz : ";
             // 
             // txtBidAmount
             // 
-            txtBidAmount.Location = new Point(599, 93);
+            txtBidAmount.Location = new Point(973, 149);
+            txtBidAmount.Margin = new Padding(5, 5, 5, 5);
             txtBidAmount.Name = "txtBidAmount";
-            txtBidAmount.Size = new Size(125, 27);
+            txtBidAmount.Size = new Size(201, 39);
             txtBidAmount.TabIndex = 5;
             // 
             // btnPlaceBid
             // 
             btnPlaceBid.BackColor = Color.FromArgb(0, 192, 0);
             btnPlaceBid.ForeColor = SystemColors.ButtonFace;
-            btnPlaceBid.Location = new Point(500, 138);
+            btnPlaceBid.Location = new Point(812, 221);
+            btnPlaceBid.Margin = new Padding(5, 5, 5, 5);
             btnPlaceBid.Name = "btnPlaceBid";
-            btnPlaceBid.Size = new Size(102, 38);
+            btnPlaceBid.Size = new Size(166, 61);
             btnPlaceBid.TabIndex = 6;
             btnPlaceBid.Text = "Teklif Ver";
             btnPlaceBid.UseVisualStyleBackColor = false;
@@ -124,18 +130,20 @@
             // 
             lblHighBid.AutoSize = true;
             lblHighBid.Font = new Font("Segoe UI", 12F);
-            lblHighBid.Location = new Point(495, 29);
+            lblHighBid.Location = new Point(804, 46);
+            lblHighBid.Margin = new Padding(5, 0, 5, 0);
             lblHighBid.Name = "lblHighBid";
-            lblHighBid.Size = new Size(164, 28);
+            lblHighBid.Size = new Size(273, 45);
             lblHighBid.TabIndex = 7;
             lblHighBid.Text = "En Yüksek Teklif: -";
             // 
             // rtbDescription
             // 
-            rtbDescription.Location = new Point(27, 120);
+            rtbDescription.Location = new Point(44, 192);
+            rtbDescription.Margin = new Padding(5, 5, 5, 5);
             rtbDescription.Name = "rtbDescription";
             rtbDescription.ReadOnly = true;
-            rtbDescription.Size = new Size(330, 76);
+            rtbDescription.Size = new Size(534, 119);
             rtbDescription.TabIndex = 8;
             rtbDescription.Text = "";
             // 
@@ -146,10 +154,11 @@
             tabPageMyBids.Controls.Add(tabClosed);
             tabPageMyBids.Controls.Add(tabMyBids);
             tabPageMyBids.Cursor = Cursors.VSplit;
-            tabPageMyBids.Location = new Point(98, 90);
+            tabPageMyBids.Location = new Point(159, 144);
+            tabPageMyBids.Margin = new Padding(5, 5, 5, 5);
             tabPageMyBids.Name = "tabPageMyBids";
             tabPageMyBids.SelectedIndex = 0;
-            tabPageMyBids.Size = new Size(863, 328);
+            tabPageMyBids.Size = new Size(1402, 525);
             tabPageMyBids.TabIndex = 9;
             tabPageMyBids.Tag = "";
             tabPageMyBids.SelectedIndexChanged += tabControl1_SelectedIndexChanged;
@@ -157,10 +166,11 @@
             // tabActive
             // 
             tabActive.Controls.Add(dgvActive);
-            tabActive.Location = new Point(4, 29);
+            tabActive.Location = new Point(8, 46);
+            tabActive.Margin = new Padding(5, 5, 5, 5);
             tabActive.Name = "tabActive";
-            tabActive.Padding = new Padding(3);
-            tabActive.Size = new Size(855, 295);
+            tabActive.Padding = new Padding(5, 5, 5, 5);
+            tabActive.Size = new Size(1386, 471);
             tabActive.TabIndex = 0;
             tabActive.Text = "Aktif Müzayedeler";
             tabActive.UseVisualStyleBackColor = true;
@@ -170,20 +180,22 @@
             dgvActive.BackgroundColor = SystemColors.ButtonHighlight;
             dgvActive.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvActive.Dock = DockStyle.Fill;
-            dgvActive.Location = new Point(3, 3);
+            dgvActive.Location = new Point(5, 5);
+            dgvActive.Margin = new Padding(5, 5, 5, 5);
             dgvActive.Name = "dgvActive";
             dgvActive.RowHeadersWidth = 51;
-            dgvActive.Size = new Size(849, 289);
+            dgvActive.Size = new Size(1376, 461);
             dgvActive.TabIndex = 0;
             dgvActive.CellContentClick += dgvActive_CellClick;
             // 
             // tabClosed
             // 
             tabClosed.Controls.Add(dgvClosed);
-            tabClosed.Location = new Point(4, 29);
+            tabClosed.Location = new Point(8, 46);
+            tabClosed.Margin = new Padding(5, 5, 5, 5);
             tabClosed.Name = "tabClosed";
-            tabClosed.Padding = new Padding(3);
-            tabClosed.Size = new Size(855, 295);
+            tabClosed.Padding = new Padding(5, 5, 5, 5);
+            tabClosed.Size = new Size(1386, 471);
             tabClosed.TabIndex = 1;
             tabClosed.Text = "Kapanan Müzayedeler";
             tabClosed.UseVisualStyleBackColor = true;
@@ -193,10 +205,11 @@
             dgvClosed.BackgroundColor = SystemColors.ButtonHighlight;
             dgvClosed.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvClosed.Dock = DockStyle.Fill;
-            dgvClosed.Location = new Point(3, 3);
+            dgvClosed.Location = new Point(5, 5);
+            dgvClosed.Margin = new Padding(5, 5, 5, 5);
             dgvClosed.Name = "dgvClosed";
             dgvClosed.RowHeadersWidth = 51;
-            dgvClosed.Size = new Size(849, 289);
+            dgvClosed.Size = new Size(1376, 461);
             dgvClosed.TabIndex = 0;
             // 
             // tabMyBids
@@ -205,21 +218,19 @@
             tabMyBids.Controls.Add(btnMyBidUpdate);
             tabMyBids.Controls.Add(txtMyBidAmount);
             tabMyBids.Controls.Add(dgvMyBids);
-            tabMyBids.Location = new Point(4, 29);
-            tabMyBids.Margin = new Padding(2);
+            tabMyBids.Location = new Point(8, 46);
             tabMyBids.Name = "tabMyBids";
-            tabMyBids.Padding = new Padding(2);
-            tabMyBids.Size = new Size(855, 295);
+            tabMyBids.Padding = new Padding(3, 3, 3, 3);
+            tabMyBids.Size = new Size(1386, 471);
             tabMyBids.TabIndex = 2;
             tabMyBids.Text = "Tekliflerim";
             tabMyBids.UseVisualStyleBackColor = true;
             // 
             // btnMyBidDelete
             // 
-            btnMyBidDelete.Location = new Point(721, 242);
-            btnMyBidDelete.Margin = new Padding(2);
+            btnMyBidDelete.Location = new Point(1172, 387);
             btnMyBidDelete.Name = "btnMyBidDelete";
-            btnMyBidDelete.Size = new Size(81, 24);
+            btnMyBidDelete.Size = new Size(132, 38);
             btnMyBidDelete.TabIndex = 3;
             btnMyBidDelete.Text = "Sil";
             btnMyBidDelete.UseVisualStyleBackColor = true;
@@ -227,10 +238,9 @@
             // 
             // btnMyBidUpdate
             // 
-            btnMyBidUpdate.Location = new Point(633, 242);
-            btnMyBidUpdate.Margin = new Padding(2);
+            btnMyBidUpdate.Location = new Point(1029, 387);
             btnMyBidUpdate.Name = "btnMyBidUpdate";
-            btnMyBidUpdate.Size = new Size(76, 24);
+            btnMyBidUpdate.Size = new Size(124, 38);
             btnMyBidUpdate.TabIndex = 2;
             btnMyBidUpdate.Text = "Güncelle";
             btnMyBidUpdate.UseVisualStyleBackColor = true;
@@ -238,21 +248,19 @@
             // 
             // txtMyBidAmount
             // 
-            txtMyBidAmount.Location = new Point(505, 242);
-            txtMyBidAmount.Margin = new Padding(2);
+            txtMyBidAmount.Location = new Point(821, 387);
             txtMyBidAmount.Name = "txtMyBidAmount";
-            txtMyBidAmount.Size = new Size(114, 27);
+            txtMyBidAmount.Size = new Size(183, 39);
             txtMyBidAmount.TabIndex = 1;
             // 
             // dgvMyBids
             // 
             dgvMyBids.BackgroundColor = SystemColors.ButtonHighlight;
             dgvMyBids.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvMyBids.Location = new Point(-5, 0);
-            dgvMyBids.Margin = new Padding(2);
+            dgvMyBids.Location = new Point(-8, 0);
             dgvMyBids.Name = "dgvMyBids";
             dgvMyBids.RowHeadersWidth = 82;
-            dgvMyBids.Size = new Size(856, 207);
+            dgvMyBids.Size = new Size(1391, 331);
             dgvMyBids.TabIndex = 0;
             dgvMyBids.CellClick += dgvMyBids_CellClick;
             // 
@@ -262,9 +270,10 @@
             lblTimer.BackColor = Color.White;
             lblTimer.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
             lblTimer.ForeColor = Color.Red;
-            lblTimer.Location = new Point(25, 9);
+            lblTimer.Location = new Point(41, 14);
+            lblTimer.Margin = new Padding(5, 0, 5, 0);
             lblTimer.Name = "lblTimer";
-            lblTimer.Size = new Size(0, 46);
+            lblTimer.Size = new Size(0, 72);
             lblTimer.TabIndex = 10;
             // 
             // menuStrip1
@@ -273,8 +282,7 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { işlemlerToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Padding = new Padding(4, 1, 0, 1);
-            menuStrip1.Size = new Size(1153, 26);
+            menuStrip1.Size = new Size(1874, 40);
             menuStrip1.TabIndex = 11;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -282,13 +290,13 @@
             // 
             işlemlerToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { çıkışYapToolStripMenuItem });
             işlemlerToolStripMenuItem.Name = "işlemlerToolStripMenuItem";
-            işlemlerToolStripMenuItem.Size = new Size(75, 24);
+            işlemlerToolStripMenuItem.Size = new Size(117, 36);
             işlemlerToolStripMenuItem.Text = "İşlemler";
             // 
             // çıkışYapToolStripMenuItem
             // 
             çıkışYapToolStripMenuItem.Name = "çıkışYapToolStripMenuItem";
-            çıkışYapToolStripMenuItem.Size = new Size(150, 26);
+            çıkışYapToolStripMenuItem.Size = new Size(240, 44);
             çıkışYapToolStripMenuItem.Text = "Çıkış Yap";
             çıkışYapToolStripMenuItem.Click += çıkışYapToolStripMenuItem_Click;
             // 
@@ -302,23 +310,23 @@
             pnlBidding.Controls.Add(btnPlaceBid);
             pnlBidding.Controls.Add(label2);
             pnlBidding.Controls.Add(txtBidAmount);
-            pnlBidding.Location = new Point(106, 445);
-            pnlBidding.Margin = new Padding(2);
+            pnlBidding.Location = new Point(172, 712);
             pnlBidding.Name = "pnlBidding";
-            pnlBidding.Size = new Size(863, 199);
+            pnlBidding.Size = new Size(1402, 318);
             pnlBidding.TabIndex = 12;
             // 
             // BiddingHallForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ControlLightLight;
-            ClientSize = new Size(1153, 684);
+            ClientSize = new Size(1874, 1094);
             Controls.Add(pnlBidding);
             Controls.Add(tabPageMyBids);
             Controls.Add(lblWelcomeUser);
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
+            Margin = new Padding(5, 5, 5, 5);
             Name = "BiddingHallForm";
             Text = "Müzayede Salonu - Teklif Ver";
             Load += BiddingHallForm_Load;

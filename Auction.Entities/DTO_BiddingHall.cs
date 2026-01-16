@@ -14,6 +14,8 @@ namespace Auction.Entities
             public string Kazanan { get; set; }
             public DateTime AcilisTarihi { get; set; }
             public DateTime BitisTarihi { get; set; }
+            public string BaslangicFiyatiTL => $"{BaslangicFiyati:N2} TL"; // Örn: 1.500,00 TL
+            public string EnYuksekTeklifTL => EnYuksekTeklif > 0 ? $"{EnYuksekTeklif:N2} TL" : "Teklif Yok";
         }
 
         public class MyBidViewModel
@@ -21,6 +23,7 @@ namespace Auction.Entities
             public int BidId { get; set; }
             public string UrunAdi { get; set; }
             public decimal Teklifim { get; set; }
+            public string TeklifimTL => $"{Teklifim:N2} TL";
             public DateTime BitisTarihi { get; set; }
             public string Durum { get; set; }
         }

@@ -53,7 +53,7 @@ namespace Auction.WinUI
             var tumUrunler = _productService.GetAll();
             var simdi = DateTime.Now;
 
-            // AKTİF MÜZAYEDELERİ FİLTRELE VE DOLDUR
+            // 1. AKTİF MÜZAYEDELERİ FİLTRELE VE LİSTEYİ OLUŞTUR
             var aktifListesi = tumUrunler
                 .Where(p => p.EndDate > simdi)
                 .Select(p => new DTO_BiddingHall.ProductViewModel
@@ -69,19 +69,48 @@ namespace Auction.WinUI
                                      : p.StartingPrice
                 }).ToList();
 
+            // VERİYİ TABLOYA BAĞLIYORUZ
             dgvActive.DataSource = aktifListesi;
-            dgvActive.Columns["Id"].Visible = false; 
-            dgvActive.Columns["Kazanan"].Visible = false; 
 
-            //KAPANAN MÜZAYEDELERİ FİLTRELE VE DOLDUR
+            // --- BURAYA SENİN YENİ KODUNU EKLİYORUZ ---
+            if (dgvActive.Columns.Count > 0)
+            {
+                // Gereksiz ham verileri gizliyoruz
+                if (dgvActive.Columns["Id"] != null) dgvActive.Columns["Id"].Visible = false;
+                if (dgvActive.Columns["Kazanan"] != null) dgvActive.Columns["Kazanan"].Visible = false;
+
+                // Ham sayısal kolonları gizle (Başlangıç ve En Yüksek)
+                if (dgvActive.Columns["BaslangicFiyati"] != null) dgvActive.Columns["BaslangicFiyati"].Visible = false;
+                if (dgvActive.Columns["EnYuksekTeklif"] != null) dgvActive.Columns["EnYuksekTeklif"].Visible = false;
+
+                // ViewModel'deki formatlı (TL'li) kolonları isimlendiriyoruz
+                dgvActive.Columns["UrunAdi"].HeaderText = "Ürün Adı";
+                dgvActive.Columns["BaslangicFiyatiTL"].HeaderText = "Başlangıç Fiyatı";
+                dgvActive.Columns["EnYuksekTeklifTL"].HeaderText = "En Yüksek Teklif";
+                dgvActive.Columns["BitisTarihi"].HeaderText = "Kapanış Zamanı";
+
+                // Paraları sağa yaslayarak profesyonel bir görünüm sağlıyoruz
+                dgvActive.Columns["BaslangicFiyatiTL"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+                dgvActive.Columns["EnYuksekTeklifTL"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+
+                if (dgvActive.Columns["Aciklama"] != null)
+                {
+                    dgvActive.Columns["Aciklama"].Visible = true; // Görünür yap
+                    dgvActive.Columns["Aciklama"].HeaderText = "Ürün Açıklaması"; // Başlık belirle
+                    dgvActive.Columns["Aciklama"].DisplayIndex = 2; // Ürün adından hemen sonra görünsün
+                }
+            }
+
+
+            // 2. KAPANAN MÜZAYEDELERİ FİLTRELE VE DOLDUR
             var kapananListesi = tumUrunler
                 .Where(p => p.EndDate <= simdi)
                 .Select(p =>
                 {
                     var enYuksekBid = _bidService.GetAll()
-                                        .Where(b => b.ProductId == p.Id)
-                                        .OrderByDescending(b => b.Amount)
-                                        .FirstOrDefault();
+                                         .Where(b => b.ProductId == p.Id)
+                                         .OrderByDescending(b => b.Amount)
+                                         .FirstOrDefault();
 
                     var kazananKisi = enYuksekBid != null
                                       ? _userService.GetById(enYuksekBid.UserId).FirstName + " " + _userService.GetById(enYuksekBid.UserId).LastName
@@ -94,14 +123,32 @@ namespace Auction.WinUI
                         Aciklama = p.Description,
                         BaslangicFiyati = p.StartingPrice,
                         EnYuksekTeklif = enYuksekBid?.Amount ?? 0,
-                        Kazanan = kazananKisi, 
+                        Kazanan = kazananKisi,
                         AcilisTarihi = p.CreatedDate,
                         BitisTarihi = p.EndDate
                     };
                 }).ToList();
 
             dgvClosed.DataSource = kapananListesi;
-            dgvClosed.Columns["Id"].Visible = false;
+
+            if (dgvClosed.Columns.Count > 0)
+            {
+                // 1. Gereksiz ve Tekrarlayan Sayısal Kolonları Gizle
+                if (dgvClosed.Columns["Id"] != null) dgvClosed.Columns["Id"].Visible = false;
+                if (dgvClosed.Columns["BaslangicFiyati"] != null) dgvClosed.Columns["BaslangicFiyati"].Visible = false;
+                if (dgvClosed.Columns["EnYuksekTeklif"] != null) dgvClosed.Columns["EnYuksekTeklif"].Visible = false;
+
+                // 2. Başlıkları Türkçeleştir ve Düzenle
+                dgvClosed.Columns["UrunAdi"].HeaderText = "Ürün Adı";
+                dgvClosed.Columns["BaslangicFiyatiTL"].HeaderText = "Başlangıç";
+                dgvClosed.Columns["EnYuksekTeklifTL"].HeaderText = "Satış Fiyatı ";
+                dgvClosed.Columns["Kazanan"].HeaderText = "Kazanan";
+                dgvClosed.Columns["BitisTarihi"].HeaderText = "Kapanış Tarihi";
+
+                // 3. Hizalama (Para birimlerini sağa yasla)
+                dgvClosed.Columns["BaslangicFiyati"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+                dgvClosed.Columns["EnYuksekTeklif"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+            }
         }
 
         // Aktif tabloya tıklandığında teklif verme alanını doldurur
@@ -218,11 +265,10 @@ namespace Auction.WinUI
 
         private void TekliflerimiListele()
         {
-            // Sadece giriş yapan kullanıcıya ait teklifleri çekiyoruz
+            // 1. Veriyi çekiyoruz
             var myBids = _bidService.GetAll()
                 .Where(b => b.UserId == _loggedInUser.Id)
-                .Select(b =>
-                {
+                .Select(b => {
                     var product = _productService.GetById(b.ProductId);
                     return new DTO_BiddingHall.MyBidViewModel
                     {
@@ -230,13 +276,32 @@ namespace Auction.WinUI
                         UrunAdi = product.Name,
                         Teklifim = b.Amount,
                         BitisTarihi = product.EndDate,
-                        Durum = (b.Product.EndDate > DateTime.Now) ? "Aktif" : "Müzayede Bitti"
+                        Durum = (product.EndDate > DateTime.Now) ? "Aktif" : "Müzayede Bitti"
                     };
                 }).ToList();
 
+            // 2. Tabloyu dolduruyoruz
             dgvMyBids.DataSource = null;
             dgvMyBids.DataSource = myBids;
-            dgvMyBids.Columns["BidId"].Visible = false; 
+
+            // 3. GEREKSİZ KOLONLARI GİZLİYORUZ
+            if (dgvMyBids.Columns.Count > 0)
+            {
+                // Dahili ID'yi gizle
+                dgvMyBids.Columns["BidId"].Visible = false;
+
+                // Ham sayısal kolonu gizle (image_205293.png'deki Teklifim sütunu)
+                dgvMyBids.Columns["Teklifim"].Visible = false;
+
+                // 4. GÖRÜNEN KOLONLARI DÜZENLİYORUZ
+                dgvMyBids.Columns["UrunAdi"].HeaderText = "Ürün Adı";
+                dgvMyBids.Columns["TeklifimTL"].HeaderText = "Verdiğiniz Teklif";
+                dgvMyBids.Columns["BitisTarihi"].HeaderText = "Bitiş Tarihi";
+                dgvMyBids.Columns["Durum"].HeaderText = "Durum";
+
+                // Parayı sağa yasla (Profesyonel görünüm)
+                dgvMyBids.Columns["TeklifimTL"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+            }
         }
 
         //tekliflerim silme butonu 
